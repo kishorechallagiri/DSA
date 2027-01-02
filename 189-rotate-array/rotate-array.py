@@ -1,16 +1,16 @@
 class Solution(object):
-    def rotate(self, nums, k):
-        k = k % len(nums)
-        n = len(nums)
-        temp = []
-
-        for i in range(n-k, n):
-            temp.append(nums[i])
-
-        for i in range(n-k-1, -1, -1):
-            nums[i+k] = nums[i]
-
-        for i in range(k):
-            nums[i] = temp[i]
-
-        return nums
+    def reverse(self,arr,start,end):
+        while start < end:
+            arr[start],arr[end] = arr[end],arr[start]
+            start += 1
+            end -= 1
+                
+    def rotate(self, arr, k):
+        n = len(arr)
+        k = k % n
+        self.reverse(arr,0,n-1)
+        self.reverse(arr,0,k-1)
+        self.reverse(arr,k,n-1)
+        return arr
+        
+        
