@@ -1,14 +1,18 @@
 class Solution(object):
-    def intersect(self, nums1, nums2):
-        hash = {}
-        for ch in nums1:
-            if ch not in hash:
-                hash[ch] = 1
+    def intersect(self, arr1, arr2):
+        arr1.sort()
+        arr2.sort()
+        i = j = 0
+        intersection = []
+        while i < len(arr1) and j < len(arr2):
+            if arr1[i] == arr2[j]:
+                intersection.append(arr1[i])
+                i += 1
+                j += 1
+            elif arr1[i] < arr2[j]:
+                i += 1
             else:
-                hash[ch] += 1
-        ans = []        
-        for ch in nums2:
-            if ch in hash and hash[ch]!=0:
-                ans.append(ch)
-                hash[ch] -= 1
-        return ans        
+                j += 1
+        return intersection
+     
+           
